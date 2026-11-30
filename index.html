@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Community Expense Tracker</title>
+</head>
+<body>
+
+    <h1>Community Expense Tracker</h1>
+
+    <p>Track your daily expenses easily.</p>
+
+    <h2>Add Expense</h2>
+
+    <form id="expense-form">
+        <label for="expense-amount">Expense Amount:</label>
+        <input id="expense-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="Enter amount" required>
+
+        <br><br>
+
+        <label for="expense-category">Category:</label>
+        <select id="expense-category" name="category" required>
+            <option value="" disabled selected>Choose a category</option>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Education</option>
+            <option>Medical</option>
+            <option>Shopping</option>
+            <option>Other</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Add Expense</button>
+    </form>
+
+    <h2>Expenses</h2>
+    <ul id="expense-list" aria-live="polite">
+        <li id="empty-state">No expenses added yet.</li>
+    </ul>
+
+    <script>
+        const expenseForm = document.getElementById("expense-form");
+        const expenseList = document.getElementById("expense-list");
+
+        expenseForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const amount = Number(expenseForm.elements.amount.value);
+            const category = expenseForm.elements.category.value;
+            const expenseItem = document.createElement("li");
+            const expenseDescription = document.createElement("span");
+            const deleteButton = document.createElement("button");
+            const emptyState = document.getElementById("empty-state");
+
+            if (emptyState) {
+                emptyState.remove();
+            }
+
+            expenseDescription.textContent = `${category}: ${amount.toFixed(2)} `;
+            deleteButton.type = "button";
+            deleteButton.textContent = "Delete";
+            deleteButton.setAttribute("aria-label", `Delete ${category} expense of ${amount.toFixed(2)}`);
+            deleteButton.addEventListener("click", () => {
+                expenseItem.remove();
+
+                if (expenseList.children.length === 0) {
+                    const emptyMessage = document.createElement("li");
+                    emptyMessage.id = "empty-state";
+                    emptyMessage.textContent = "No expenses added yet.";
+                    expenseList.appendChild(emptyMessage);
+                }
+            });
+
+            expenseItem.append(expenseDescription, deleteButton);
+            expenseList.appendChild(expenseItem);
+            expenseForm.reset();
+            expenseForm.elements.amount.focus();
+        });
+    </script>
+
+</body>
+</html>
