@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Categories</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input, select, button {
+            width: 90%;
+            padding: 12px;
+            margin: 8px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        li {
+            text-align: left;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Expense Categories</h1>
+    <p>Manage your daily expenses by category.</p>
+
+    <input type="number" id="amount" placeholder="Enter amount">
+
+    <select id="category">
+        <option value="Food">Food</option>
+        <option value="Travel">Travel</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Education">Education</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <button onclick="addExpense()">Add Expense</button>
+
+    <h3>Your Expenses</h3>
+    <ul id="expenseList"></ul>
+    <h3 id="total">Total: ₹0</h3>
+</div>
+
+<script>
+    let total = 0;
+
+    function addExpense() {
+        const amount = Number(document.getElementById("amount").value);
+        const category = document.getElementById("category").value;
+
+        if (amount <= 0 || !Number.isFinite(amount)) {
+            alert("Please enter a valid amount.");
+            return;
+        }
+
+        const item = document.createElement("li");
+        item.textContent = category + " - ₹" + amount;
+
+        document.getElementById("expenseList").appendChild(item);
+
+        total += amount;
+        document.getElementById("total").textContent =
+            "Total: ₹" + total;
+
+        document.getElementById("amount").value = "";
+    }
+</script>
+
+</body>
+</html>
